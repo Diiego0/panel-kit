@@ -1,0 +1,37 @@
+{
+  "name": "panel-kit",
+  "version": "1.0.0",
+  "description": "Datos, lógica y comportamiento de los módulos del panel para las webs de clientes. Sin estilos: cada web pone su diseño.",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client/index.ts",
+    "./revalidate": "./src/revalidate.ts",
+    "./manifest": "./src/manifest.ts",
+    "./live": "./src/live.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "next": ">=16",
+    "react": ">=19"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "typescript": "^5"
+  }
+}

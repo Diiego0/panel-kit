@@ -7,3 +7,5 @@ export * from "./reviews";
 export * from "./schedule";
 export * from "./viewer";
 export * from "./calendar";
+export { option } from "./options";
+export type { Manifest, ModuleOption, ModuleOptions } from "./manifest";

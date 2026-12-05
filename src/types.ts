@@ -231,6 +231,8 @@ export type PanelSite = {
   queue: Commission[];
   /** Vacío si el módulo "schedule" está apagado. */
   calendar: CalendarDay[];
+  /** Opciones extra de cada módulo encendido, las que declara la web en su manifiesto (léelas con option()). */
+  options?: Record<string, Record<string, unknown>>;
   /** Solo con el módulo "preview" y si eligió una: la imagen al compartir la web (og:image), ya recortada. */
   shareImage?: { url: string; width: number; height: number };
   /** Solo con el módulo "colores": las 11 claves de theme.json (#RRGGBB). */

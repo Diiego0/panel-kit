@@ -1,6 +1,6 @@
 {
   "name": "panel-kit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Datos, lógica y comportamiento de los módulos del panel para las webs de clientes. Sin estilos: cada web pone su diseño.",
   "type": "module",
   "private": true,

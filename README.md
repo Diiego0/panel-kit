@@ -9,7 +9,7 @@ Requiere Next.js 16 (App Router) y React 19.
 ## 1. Instalar
 
 ```bash
-npm install github:Diiego0/panel-kit#v1.0.0
+npm install github:Diiego0/panel-kit#v1.1.0
 ```
 
 ```ts
@@ -43,6 +43,34 @@ export const GET = manifest(["perfil", "galeria", "servicios"]); // al integrar 
 export { GET } from "panel-kit/live";
 ```
 
+### Opciones de módulo (que aparecen solas en el panel)
+
+Si una web agrega algo configurable a un módulo (p. ej. "Permitir likes" en Reseñas), lo declara como segundo
+argumento de `manifest`. El panel lo dibuja solo en la página de ese módulo, lo valida y lo guarda: no hay que
+programar el panel.
+
+```ts
+export const GET = manifest(["perfil", "galeria", "resenas"], {
+  resenas: {
+    likes: { kind: "checkbox", label: "Permitir likes", default: false },
+    orden: { kind: "select", label: "Orden", default: "new", options: [{ value: "new", label: "Nuevas primero" }, { value: "top", label: "Más likes" }] },
+  },
+});
+```
+
+Y la web lee lo elegido (con el respaldo si nunca se guardó o el panel no responde):
+
+```ts
+import { option } from "panel-kit";
+const likes = option(panel, "resenas", "likes", false); // boolean
+```
+
+- Tipos: `checkbox`, `text` (`multiline`), `integer` (`min`, `max`), `select` (`options`), `color` (`#RRGGBB`).
+  Todos aceptan `description` y `default`.
+- Solo cuentan las opciones de módulos que la web también lista. Claves: `^[a-z][a-zA-Z0-9]{0,39}$`.
+- Las ve quien puede abrir ese módulo en el panel: si el módulo está en "Solo yo", solo tú.
+- Lo que la opción *hace* (el botón de like) se programa en la web, o aquí si sirve a todas.
+
 ## 3. Leer los datos (server components)
 
 ```tsx
@@ -69,6 +97,7 @@ const perfil = panel?.sections.perfil;    // undefined si el módulo está apaga
 | Schedule | `activeQueue`, `stepOf`, `STEPS`, `dayInfo`, `monthWeeks`, `dayKey` |
 | Visor | `view(lista, i)`: atributos para cualquier botón que abre el visor; `type Piece = [src, pie]` |
 | Calendario | `calendarKey`, `tabbableDay`, `monthOf`, `inMonth` (lo usa `useCalendarKeys`) |
+| Opciones de módulo | `option(panel, módulo, clave, respaldo)`: lo elegido en el panel, del tipo del respaldo |
 
 Los tipos de cada sección (`Perfil`, `Servicios`, `PanelSite`…) se importan de `"panel-kit"`. Se generan en el panel
 con `npm run kit:types`: no los edites aquí.

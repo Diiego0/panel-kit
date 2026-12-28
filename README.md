@@ -9,7 +9,7 @@ Requiere Next.js 16 (App Router) y React 19.
 ## 1. Instalar
 
 ```bash
-npm install github:Diiego0/panel-kit#v1.1.0
+npm install github:Diiego0/panel-kit#v1.2.0
 ```
 
 ```ts
@@ -93,6 +93,7 @@ const perfil = panel?.sections.perfil;    // undefined si el módulo está apaga
 | Módulo | Funciones |
 |---|---|
 | Contacto | `contactTypes`, `contactMessage`, `contactChannels`, `placeName` |
+| Adoptables | `adoptableItems(sections.adoptables, vgenDelPerfil)`: cada uno con `label`, `slug` (para su enlace propio) y `adoptUrl` (`null` si ya no está disponible); `null` si está apagado |
 | Reseñas | `allReviews(sections.resenas, reviews)`: lista con texto y promedio, `null` si está apagado |
 | Schedule | `activeQueue`, `stepOf`, `STEPS`, `dayInfo`, `monthWeeks`, `dayKey` |
 | Visor | `view(lista, i)`: atributos para cualquier botón que abre el visor; `type Piece = [src, pie]` |
@@ -134,7 +135,7 @@ import { useViewer, useCalendarKeys, PanelPreview } from "panel-kit/client";
 Cada web fija una versión exacta (`#v1.0.0`). Para pasar a otra:
 
 ```bash
-npm install github:Diiego0/panel-kit#v1.1.0
+npm install github:Diiego0/panel-kit#v1.2.0
 ```
 
 Actualiza una web, revisa su vista previa en Vercel y luego las demás. Un número mayor (`v2.0.0`) avisa de que algo

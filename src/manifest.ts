@@ -11,7 +11,7 @@
 // La web lee lo que se eligió con option(panel, "resenas", "likes", false) (ver options.ts).
 
 // Igual que "version" en package.json (un test lo comprueba): se escribe aquí para no importar JSON en la web.
-export const KIT_VERSION = "1.1.0";
+export const KIT_VERSION = "1.2.0";
 
 // Los tipos que el panel sabe dibujar como opción (los mismos de sus formularios, sin imágenes ni listas)
 export type ModuleOption =

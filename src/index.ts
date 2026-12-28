@@ -3,6 +3,7 @@
 export * from "./types";
 export { panelData, panelConfigured } from "./data";
 export * from "./contact";
+export * from "./adoptables";
 export * from "./reviews";
 export * from "./schedule";
 export * from "./viewer";

@@ -76,6 +76,35 @@ export type Servicios = {
   }[];
 };
 
+/** Adoptables. Tus personajes en adopción: dibujos, precio y si siguen disponibles. */
+export type Adoptables = {
+  /** Título de la sección. Vacío = el que trae tu web. */
+  title: string;
+  /** Subtítulo */
+  subtitle: string;
+  /** Cómo adoptar */
+  howTo: string;
+  /** Moneda. Ej. USD, CLP */
+  currency: string;
+  /** Adoptables */
+  items: {
+    /** Nombre. Vacío = "adoptable 1", "adoptable 2"… */
+    name: string;
+    /** Estado */
+    status: "available" | "reserved" | "adopted";
+    /** Precio. Vacío = no se muestra precio. */
+    price: number | null;
+    /** Descripción */
+    description: string;
+    /** Qué incluye */
+    includes: string[];
+    /** Enlace para adoptar. Opcional. Ej. VGen o Toyhouse. */
+    link: string;
+    /** Imágenes. La primera es la portada. */
+    images: (string | null)[];
+  }[];
+};
+
 /** Estado de comisiones. Si estás tomando comisiones y cuántos cupos quedan. */
 export type Estado = {
   /** Comisiones abiertas */
@@ -182,6 +211,7 @@ export type StandardSections = {
   perfil: Perfil;
   galeria: Galeria;
   servicios: Servicios;
+  adoptables: Adoptables;
   estado: Estado;
   tos: Tos;
   faq: Faq;

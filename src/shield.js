@@ -10,10 +10,12 @@
 
 // Los que entrenan. Los buscadores con IA que traen visitas (OAI-SearchBot, PerplexityBot, Claude-SearchBot…) y las
 // tarjetas de las redes (facebookexternalhit, Twitterbot, Discordbot) NO van: sin ellos no se ve el link compartido.
+// Los "-Extended" son nombres que solo existen en robots.txt: el 403 no los ve, los frena robots.ts.
 export const AI_BOTS = [
   "GPTBot", "ClaudeBot", "anthropic-ai", "Google-Extended", "Applebot-Extended", "CCBot", "Bytespider", "Amazonbot",
   "Meta-ExternalAgent", "FacebookBot", "cohere-ai", "cohere-training-data-crawler", "Diffbot", "ImagesiftBot",
-  "Omgilibot", "Timpibot", "PanguBot", "AI2Bot", "img2dataset",
+  "Omgilibot", "omgili", "Webzio-Extended", "Timpibot", "PanguBot", "AI2Bot", "DeepSeekBot", "TikTokSpider", "Claude-Web",
+  "GoogleOther", "img2dataset",
 ];
 
 // Programas que bajan una web o una galería completa

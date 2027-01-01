@@ -1,6 +1,7 @@
 "use client";
 // Quita el "guardar imagen" de todas las imágenes de la web: clic derecho, toque largo y arrastrar al escritorio.
-// Va una vez en el layout: <ArtGuard />. No toca enlaces ni texto, y no cambia nada que se vea.
+// Va una vez en el layout: <ArtGuard />. No toca el texto ni cambia nada que se vea.
+// Una imagen que es enlace también pierde el menú ("abrir en otra pestaña"): Ctrl+clic y la rueda siguen sirviendo.
 // Es un freno, no un candado: una captura de pantalla siempre se puede (por eso las imágenes van firmadas y chicas).
 import { useEffect } from "react";
 

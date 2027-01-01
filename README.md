@@ -9,7 +9,7 @@ Requiere Next.js 16 (App Router) y React 19.
 ## 1. Instalar
 
 ```bash
-npm install github:Diiego0/panel-kit#v1.2.0
+npm install github:Diiego0/panel-kit#v1.3.0
 ```
 
 ```ts
@@ -130,12 +130,38 @@ import { useViewer, useCalendarKeys, PanelPreview } from "panel-kit/client";
   `{process.env.NEXT_PUBLIC_PANEL_URL && <PanelPreview />}`. Aplica cada color como `--c-<clave>` en formato `R G B`;
   tu CSS usa esas variables (`rgb(var(--c-primary))`).
 
-## 6. Actualizar
+## 6. Protección del arte (robots de IA y copias)
+
+Tres líneas y queda en toda la web, sin tocar cada imagen:
+
+```ts
+// next.config.ts: avisa "no usar para IA" y responde 403 a los robots que entrenan y a los copiadores de webs
+import { shield } from "panel-kit/shield";
+export default shield(nextConfig); // conserva tus headers y rewrites
+
+// src/app/api/no-ai/route.ts: a donde los manda (obligatoria con shield)
+export { GET } from "panel-kit/no-ai";
+
+// src/app/robots.ts
+export { robots as default } from "panel-kit/robots";
+```
+
+Y en el layout raíz, `<ArtGuard />` (de `"panel-kit/client"`): sin "guardar imagen" con clic derecho, toque largo ni
+arrastre.
+
+- Google, las tarjetas de las redes y los buscadores con IA que traen visitas entran normal.
+- `/api/` queda fuera del bloqueo: ahí llama el panel.
+- La firma y el tamaño de las imágenes los pone el panel al subirlas; las que ya están en la carpeta de la web,
+  `scripts/sign-art.mjs` en panel-sitios.
+- Nada de esto frena una captura de pantalla ni a un robot que se hace pasar por un navegador. Para esos últimos,
+  además: Vercel → Firewall → "AI Bots" → Deny en AI Crawlers.
+
+## 7. Actualizar
 
 Cada web fija una versión exacta (`#v1.0.0`). Para pasar a otra:
 
 ```bash
-npm install github:Diiego0/panel-kit#v1.2.0
+npm install github:Diiego0/panel-kit#v1.3.0
 ```
 
 Actualiza una web, revisa su vista previa en Vercel y luego las demás. Un número mayor (`v2.0.0`) avisa de que algo

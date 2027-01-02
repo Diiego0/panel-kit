@@ -24,7 +24,8 @@ const opened = new Map<string, Promise<string>>(); // archivo → blob: del dibu
 function open(url: string) {
   let art = opened.get(url);
   if (!art) {
-    art = fetch(url, { cache: "force-cache" }).then(async (res) => {
+    // lo que ya bajó el <img>; si esa copia no trae el permiso para leerla (otro dominio), se pide de nuevo
+    art = fetch(url, { cache: "force-cache" }).catch(() => fetch(url, { cache: "reload" })).then(async (res) => {
       const bytes = res.ok ? unseal(new Uint8Array(await res.arrayBuffer())) : null;
       if (!bytes) throw new Error(`no se pudo abrir ${url}`);
       const blob = URL.createObjectURL(new Blob([bytes], { type: typeOf(bytes) }));
@@ -41,22 +42,29 @@ function open(url: string) {
 
 // shortcut: object-fit se lee una vez, al cargar; releerlo si una web lo cambia según el ancho o al pasar el mouse
 const SIZE: Record<string, string> = { fill: "100% 100%", cover: "cover", none: "auto" };
+const own = new WeakMap<HTMLImageElement, string>(); // el object-position que la web puso en style="", para devolverlo
 async function show(img: HTMLImageElement) {
   const url = sealedUrl(img);
   const art = url ? await open(url).catch(() => null) : null; // falló: queda a la vista la copia con firma fuerte
   if (sealedUrl(img) !== url) return; // cambió de imagen mientras tanto
-  for (const p of ["object-position", "background-image", "background-size", "background-position", "background-repeat", "background-origin"]) if (img.dataset.art) img.style.removeProperty(p);
+  if (img.dataset.art) {
+    for (const p of ["image", "size", "position", "repeat", "origin"]) img.style.removeProperty(`background-${p}`);
+    img.style.objectPosition = own.get(img) ?? "";
+  }
   if (art) {
     // el dibujo va de fondo del mismo <img>, con su mismo encuadre, y lo que trae el <img> se corre fuera de la vista
     const { objectFit, objectPosition } = getComputedStyle(img);
+    const fits = objectFit === "scale-down" && img.naturalWidth <= img.clientWidth && img.naturalHeight <= img.clientHeight;
+    own.set(img, img.style.objectPosition);
     Object.assign(img.style, {
-      backgroundImage: `url("${art}")`, backgroundSize: SIZE[objectFit] ?? "contain", backgroundPosition: objectPosition,
+      backgroundImage: `url("${art}")`, backgroundSize: fits ? "auto" : (SIZE[objectFit] ?? "contain"), backgroundPosition: objectPosition,
       backgroundRepeat: "no-repeat", backgroundOrigin: "content-box", objectPosition: "-99999px 0",
     });
   }
   img.dataset.art = art ? "on" : "";
 }
 
+// también cuando una imagen falla: si no, el dibujo anterior se quedaría en su lugar
 const onLoad = (e: Event) => {
   if (e.target instanceof HTMLImageElement) show(e.target);
 };
@@ -65,12 +73,14 @@ export default function ArtGuard() {
   useEffect(() => {
     document.addEventListener("contextmenu", stop);
     document.addEventListener("dragstart", stop);
-    document.addEventListener("load", onLoad, true); // "load" no sube por la página: se escucha de ida
+    document.addEventListener("load", onLoad, true); // "load" y "error" no suben por la página: se escuchan de ida
+    document.addEventListener("error", onLoad, true);
     for (const img of document.images) if (img.complete && img.naturalWidth) show(img);
     return () => {
       document.removeEventListener("contextmenu", stop);
       document.removeEventListener("dragstart", stop);
       document.removeEventListener("load", onLoad, true);
+      document.removeEventListener("error", onLoad, true);
     };
   }, []);
   // iPhone no avisa el toque largo con contextmenu: solo se apaga por CSS.

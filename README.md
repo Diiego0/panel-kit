@@ -146,14 +146,22 @@ export { GET } from "panel-kit/no-ai";
 export { robots as default } from "panel-kit/robots";
 ```
 
-Y en el layout raíz, `<ArtGuard />` (de `"panel-kit/client"`): sin "guardar imagen" con clic derecho, toque largo ni
-arrastre.
+Y en el layout raíz, `<ArtGuard />` (de `"panel-kit/client"`), **obligatorio desde la 1.3**: sin "guardar imagen" con
+clic derecho, toque largo ni arrastre, y abre los **dibujos sellados**.
+
+Un dibujo sellado (`….art.jpg`, `….art.webp`) es un solo archivo con dos versiones: lo que se ve en la web, con la firma
+suave, y la copia con la firma fuerte, que es lo que se llevan al guardarlo, enlazarlo o bajar la página. Con
+`<ArtGuard />` puesto no hay que tocar cada `<img>` (sirve también con `next/image`). Sin JavaScript, o si algo falla, se
+ve la copia. El panel sella solo cuando la web dice tener panel-kit 1.3 o más; el bucket necesita la regla CORS de GET
+(README de panel-sitios).
 
 - Google, las tarjetas de las redes y los buscadores con IA que traen visitas entran normal.
 - `/api/` queda fuera del bloqueo: ahí llama el panel.
-- La firma y el tamaño de las imágenes los pone el panel al subirlas; las que ya están en la carpeta de la web,
-  `scripts/sign-art.mjs` en panel-sitios.
-- Nada de esto frena una captura de pantalla ni a un robot que se hace pasar por un navegador. Para esos últimos,
+- El panel firma, achica y sella las imágenes al subirlas; las que ya están en la carpeta de la web, con
+  `scripts/sign-art.mjs` de panel-sitios.
+- Las imágenes que arma el servidor (tarjetas para compartir) salen de la copia con la firma fuerte.
+- Los animados van sellados, pero lo que se ve no lleva la firma suave.
+- Nada de esto frena una captura de pantalla, a quien lea el código y ordene el dibujo, ni a un robot que se hace pasar por un navegador. Para esos últimos,
   además: Vercel → Firewall → "AI Bots" → Deny en AI Crawlers.
 
 ## 7. Actualizar

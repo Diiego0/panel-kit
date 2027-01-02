@@ -4,3 +4,4 @@
 export { useViewer } from "./viewer";
 export { useCalendarKeys } from "./calendar";
 export { default as PanelPreview } from "./PanelPreview";
+export { default as ArtGuard } from "./ArtGuard";
